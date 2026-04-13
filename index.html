@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M4DI~UciH4 ChatBOT | Premium AI</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Highlight JS Theme -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/tokyo-night-dark.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-background">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="ri-shuriken-fill uchiha-icon"></i> M4DI~UciH4</h2>
+                <div class="subtitle">Premium AI Core</div>
+            </div>
+            
+            <button id="new-chat-btn" class="btn-primary">
+                <i class="ri-add-line"></i> Sesi Chat Baru
+            </button>
+            
+            <div class="history-label">Riwayat Chat</div>
+            <div class="chat-history-list" id="history-list">
+                <!-- History Items go here -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <button id="settings-btn" class="btn-icontext">
+                    <i class="ri-equalizer-line"></i> Konfigurasi API
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button id="mobile-menu-btn" class="btn-icon mobile-only"><i class="ri-menu-line"></i></button>
+                    <div class="header-title">
+                        <h3>M4DI Engine</h3>
+                        <span class="status-indicator"><span class="dot"></span> Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" title="Hapus Riwayat" id="clear-chat-btn"><i class="ri-delete-bin-5-line"></i></button>
+                </div>
+            </header>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Welcome Screen -->
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="brand-logo-large">
+                            <i class="ri-shuriken-fill rotating"></i>
+                        </div>
+                        <h1>M4DI~UciH4 <span>AI</span></h1>
+                        <p>Kecerdasan Buatan Tingkat Lanjut dengan Akses OpenRouter Gratis.</p>
+                        <div class="feature-badges">
+                            <span><i class="ri-flashlight-line"></i> Fast Response</span>
+                            <span><i class="ri-lock-password-line"></i> Secure Local</span>
+                            <span><i class="ri-vip-diamond-line"></i> Premium UI</span>
+                        </div>
+                        <div class="onboarding-tip" id="onboarding-tip">
+                            Menunggu Konfigurasi API Key... Silakan klik "Konfigurasi API" di kiri bawah.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-wrapper">
+                <div class="typing-indicator hidden" id="typing-indicator">
+                    M4DI sedang menganalisis <span>.</span><span>.</span><span>.</span>
+                </div>
+                <div class="chat-input-container">
+                    <button id="attach-btn" class="btn-icon secondary-icon"><i class="ri-attachment-2"></i></button>
+                    <textarea id="message-input" rows="1" placeholder="Masukkan perintah atau tanyakan sesuatu pada M4DI..." autofocus></textarea>
+                    <button id="send-btn" class="btn-icon primary-icon"><i class="ri-send-plane-2-fill"></i></button>
+                </div>
+                <div class="input-footer">
+                    M4DI~UciH4 terhubung ke: <span id="current-model-display">Koneksi Terputus...</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay" id="settings-modal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="ri-sound-module-fill"></i> Parameter Sistem</h3>
+                    <button class="btn-icon" id="close-settings"><i class="ri-close-line"></i></button>
+                </div>
+                <div class="modal-content">
+                    <div class="form-group">
+                        <label for="api-key-input">OpenRouter API Key <span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <i class="ri-key-2-line"></i>
+                            <input type="password" id="api-key-input" placeholder="sk-or-v1-xxxxxxxxxxxxxxxxx">
+                        </div>
+                        <p class="help-text">Dapatkan kunci API gratis Anda di <a href="https://openrouter.ai/keys" target="_blank">openrouter.ai/keys</a>.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="model-select">Neural Network Core (Model AI)</label>
+                        <div class="input-with-icon">
+                            <i class="ri-brain-line"></i>
+                            <select id="model-select">
+                                <optgroup label="Top Free Models">
+                                    <option value="openrouter/auto">OpenRouter Auto Free (Model Terbaik Otomatis)</option>
+                                    <option value="openrouter/free">OpenRouter Free API</option>
+                                    <option value="meta-llama/llama-3.1-8b-instruct:free">Llama 3.1 8B Instruct (Free)</option>
+                                    <option value="google/gemma-2-9b-it:free">Google Gemma 2 9B (Free)</option>
+                                    <option value="meta-llama/llama-3.2-3b-instruct:free">Llama 3.2 3B Instruct (Free)</option>
+                                    <option value="mistralai/mistral-7b-instruct:free">Mistral 7B Instruct (Free)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="system-prompt">Mata Sharingan (System Prompt)</label>
+                        <textarea id="system-prompt" rows="4">Kamu adalah M4DI~UciH4, asisten AI premium tingkat lanjut. Identitasmu mencerminkan kecerdasan tajam, gaya bicara elegan, efisien, dengan sedikit elemen tema klan Uchiha (dingin, analitis, taktis). Gunakan bahasa Indonesia, dan pastikan kode di-format memakai Markdown.</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-settings-btn" class="btn-primary">
+                        <i class="ri-save-3-line"></i> Simpan Konfigurasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Marked.js for parsing Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for Code Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <!-- DOMPurify to prevent XSS in Markdown rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
